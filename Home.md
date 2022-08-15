@@ -83,3 +83,81 @@ The program is made up of three main components with relative configuration file
 3. When the Arduino sends back the "movement completed" feedback, the program will prompt the user with the above menu
 4. Run all the tests you need and either
 
+## Machine's Actions
+The machine has 5 predefined behaviors:
+- Default
+- Breathe
+- Undulate
+- Quiver
+- Glitch
+
+The configuration file to edit is `BehaviorConfig.yaml`.
+
+Each of these "behaviors" can be enabled or disabled by changing one line. For instance, let's say we want to disable the movement 'Undulate'
+```yaml
+  - name: quiver
+    enabled: true # Change this to false to disable this behavior
+    type: lite
+    arduino_command: quiver
+    parameters: ...
+```
+It is as simple as changing the line `enabled: true` to `enabled: false`.
+
+### Parameters
+Each movement can be triggered according to one or more parameters, when **all** the _enabled_ parameters' criteria are met. Each parameter can be enabled and disabled and its parameters range changed by editing the file, similar to the behavior itself:
+
+```yaml
+  - name: quiver
+    enabled: true
+    type: lite
+    arduino_command: quiver
+    parameters:
+      time:
+        enabled: false
+        timeout: 600 # run every 10 minutes
+      people:
+        enabled: true
+        min: 30
+        max: 200
+      groups:
+        enabled: false
+        min: 0
+        max: 0
+```
+
+#### Parameters Description
+Except for the `time` parameter, all other parameters are averaged across multiple frames. The size of the buffer used to average the frames' data can be changed by editing the first line of `BehaviorConfig.yaml`:
+```yaml
+buffer_size: 60 # number of frames to average
+current_behavior_type: lite
+behaviors: ...
+```
+- `time`: The movement will run every `n` seconds, this has the priority over any other parameter
+- `people`: The average number of people detected by all the cameras
+- `groups`: The number of groups detected by all cameras. A group is a separated group of nodes in the graph, you can change the threshold distance after which people will not be 'linked' together. The value to be changed is in `CamerasConfig.yaml` `group_distance_threshold: 80 #px`
+- `people_in_groups_ratio`: The ratio of how many people are in groups or on their own
+- `avg_distance_between_people`: The average distance between people in each camera's graph
+- `avg_distance_from_machine`: The average distance of people from the machine. The machine position on screen depends on the camera and can be changed by editing the file `CamerasConfig.yaml` `origin: { x: 0, y: 0}`
+
+### Normal and Lite modes
+Two behavior types are provided:
+- `normal`: This mode enables all the behaviors
+- `lite`: This mode only runs movements that are deemed safe to be run often and that are unlikely to cause mechanical issues
+
+The general behavior mode enabled can be set at the top of `BehaviorConfig.yaml`:
+```yaml
+buffer_size: 60 # number of frames to average
+current_behavior_type: lite # Change this to `normal`
+behaviors: ...
+```
+
+Each behavior has a type set as well. Behaviors whose type is `lite` will only run when the general behavior type is `lite`:
+```yaml
+  - name: undulate
+    enabled: true # The behavior will NOT run if the type does not match, even if it's enabled!
+    type: normal # Change this to Lite to avoid running this movement 
+    arduino_command: undulate
+```
+
+Keep in mind that even if a behavior is `enabled` it** will not run ** if the behavior type does not match the general one. To keep it short: The behavior type has the precedence over the individual behavior's enabled state.
+
