@@ -161,3 +161,14 @@ Each behavior has a type set as well. Behaviors whose type is `lite` will only r
 
 Keep in mind that even if a behavior is `enabled` it** will not run ** if the behavior type does not match the general one. To keep it short: The behavior type has the precedence over the individual behavior's enabled state.
 
+## Change Working Hours
+To avoid having the machine running outside of working hours, we can set the time frame between which the machine will be actually moving.
+Keep in mind that the **program will still be running** the only difference is that **Arduino commands will not be sent when outside of working hours**.
+
+The time frame can be changed in `ArduinoConfig.yaml`:
+
+```yaml
+working_hours:
+    from: "10:45" # 24hrs
+    to:  "21:00" # 42hrs
+```
