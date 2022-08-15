@@ -16,7 +16,7 @@ The program is made up of three main components with relative configuration file
 
 
 ## Flows
-## Main Program
+### Main Program
 1. When the program starts it immediately reads the configuration files and initializes the three main components:
     - Cameras initialization
     - Behavior initialization
@@ -53,7 +53,7 @@ The program is made up of three main components with relative configuration file
 ### Movements testing program
 1. When the program starts it will try to initialize the Arduino on the predefined COM port
     1a. If the Arduino cannot be found on the predefined COM port `COM4` the program will present the user with a list of available COM ports to try
-    ```
+    ```console
     MACHINE NOT OPERATIONAL
     Initializing Arduino...
     
@@ -63,7 +63,7 @@ The program is made up of three main components with relative configuration file
     ```
     Just type the choice's number and press Enter
 2. The user is then presented with a helper menu and a  list of options to choose from:
-    ```
+    ```onsole
     Select a command to send:
     0 - breathe   :$run,breathe,0#
     1 - undulate  :$run,undulate,0#
