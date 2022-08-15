@@ -22,7 +22,7 @@ The program is made up of three main components with relative configuration file
     - Behavior initialization
     - Arduino initialization
     1a. If the Arduino cannot be found on the predefined COM port `COM4` the program will present the user with a list of available COM ports to try
-        ```
+        ```console
         MACHINE NOT OPERATIONAL
         Initializing Arduino...
         
@@ -63,7 +63,7 @@ The program is made up of three main components with relative configuration file
     ```
     Just type the choice's number and press Enter
 2. The user is then presented with a helper menu and a  list of options to choose from:
-    ```onsole
+    ```console
     Select a command to send:
     0 - breathe   :$run,breathe,0#
     1 - undulate  :$run,undulate,0#
